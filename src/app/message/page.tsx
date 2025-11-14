@@ -121,7 +121,7 @@ export default function Message() {
                             scale: [1, 1.2, 1],
                             rotate: [0, 5, -5, 0]
                         }}
-                        transition={{ duration: 2, repeat: Infinity }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                         className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold bg-gradient-to-r from-red-600 via-pink-500 to-red-600 bg-clip-text text-transparent drop-shadow-2xl"
                     >
                         ❤️ Happy Birthday Anu Buddy 🥳🎂

@@ -13,8 +13,12 @@ type Particle = {
 export default function FloatingEffects() {
   const [hearts, setHearts] = useState<Particle[]>([]);
   const [balloons, setBalloons] = useState<Particle[]>([]);
+  const [windowHeight, setWindowHeight] = useState(1000); // Default fallback height
 
   useEffect(() => {
+    // Set window height once mounted
+    setWindowHeight(window.innerHeight);
+
     const newHearts: Particle[] = Array.from({ length: 25 }).map((_, i) => ({
       id: i,
       left: Math.random() * 100,
@@ -48,7 +52,7 @@ export default function FloatingEffects() {
             filter: 'drop-shadow(0 0 20px rgba(255,20,147,0.8))',
           }}
           animate={{
-            y: [window.innerHeight + 100, -120],
+            y: [windowHeight + 100, -120],
             x: [0, Math.random() * 60 - 30],
             opacity: [0, heart.opacity, heart.opacity * 0.9, 0],
             scale: [0.8, 1.2, 1, 0.9],
@@ -79,7 +83,7 @@ export default function FloatingEffects() {
             filter: 'drop-shadow(0 0 25px rgba(255,105,180,0.7))',
           }}
           animate={{
-            y: [window.innerHeight + 150, -150],
+            y: [windowHeight + 150, -150],
             x: [0, Math.random() * 80 - 40],
             rotate: [0, 20, -20, 0],
             scale: [0.9, 1.1, 1, 0.95],
@@ -107,7 +111,7 @@ export default function FloatingEffects() {
             filter: 'drop-shadow(0 0 10px rgba(255,255,100,0.8))',
           }}
           animate={{
-            y: [window.innerHeight + 50, -100],
+            y: [windowHeight + 50, -100],
             x: [0, Math.random() * 40 - 20],
             opacity: [0, 0.8, 0.6, 0],
             scale: [0, 1.5, 1, 0],

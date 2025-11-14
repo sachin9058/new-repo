@@ -90,7 +90,6 @@ export default function Home() {
       <motion.button
         whileHover={{ 
           scale: 1.15, 
-          rotate: [0, -2, 2, 0],
           boxShadow: "0 15px 50px rgba(255, 20, 147, 0.5)"
         }}
         whileTap={{ scale: 0.95 }}
@@ -98,7 +97,13 @@ export default function Home() {
         transition={{ type: 'spring', stiffness: 400, damping: 10 }}
         className="relative bg-gradient-to-r from-red-500 via-pink-500 to-red-500 text-white px-10 py-4 rounded-full font-bold text-xl shadow-2xl hover:shadow-pink-500/50 transition-all overflow-hidden group z-10"
       >
-        <span className="relative z-10">🎁 See our Beautiful journey</span>
+        <motion.span 
+          className="relative z-10"
+          animate={{ rotate: [0, -2, 2, 0] }}
+          transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+        >
+          🎁 See our Beautiful journey
+        </motion.span>
         <div className="absolute inset-0 bg-gradient-to-r from-pink-400 to-red-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         <motion.div
           animate={{ rotate: 360 }}

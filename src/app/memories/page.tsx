@@ -1,71 +1,9 @@
 'use client';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import FloatingEffects from '../components/FloatingEffect';
 import { useEffect } from 'react';
-
-const chatMemories = [
-  { 
-    date: '14 June 2025', 
-    message: 'The day we first met... and my world changed forever 💕',
-    sender: 'You'
-  },
-  { 
-    date: '15 June 2025', 
-    message: 'I couldn\'t stop thinking about you all day 🥰',
-    sender: 'Me'
-  },
-  { 
-    date: '20 June 2025', 
-    message: 'Every conversation with you makes my day brighter ✨',
-    sender: 'You'
-  },
-  { 
-    date: '1 July 2025', 
-    message: 'You make me laugh like no one else can �',
-    sender: 'Me'
-  },
-  { 
-    date: '10 July 2025', 
-    message: 'I love our late night conversations 🌙',
-    sender: 'You'
-  },
-  { 
-    date: '17 July 2025', 
-    message: 'Our first meet up at Kaal Bhairav - best day ever! 🌸',
-    sender: 'Me'
-  },
-  { 
-    date: '25 July 2025', 
-    message: 'Your smile is my favorite thing in the world 😊',
-    sender: 'You'
-  },
-  { 
-    date: '5 August 2025', 
-    message: 'Thank you for being my best friend 🤗',
-    sender: 'Me'
-  },
-  { 
-    date: '15 August 2025', 
-    message: 'Every moment with you is a treasure 💎',
-    sender: 'You'
-  },
-  { 
-    date: '1 September 2025', 
-    message: 'You understand me like no one else does 💞',
-    sender: 'Me'
-  },
-  { 
-    date: '10 September 2025', 
-    message: 'Our silly jokes and endless laughter 🤭',
-    sender: 'You'
-  },
-  { 
-    date: 'Till Now', 
-    message: 'Best Friend Forever Baby and so much more! 🥰❤️',
-    sender: 'Us'
-  },
-]; 
 
 export default function Memories() {
   const router = useRouter();
@@ -140,10 +78,12 @@ export default function Memories() {
                   </motion.div>
                   
                   <div className="relative w-full aspect-[9/16] overflow-hidden">
-                    <img
+                    <Image
                       src={screenshot}
                       alt={`Chat memory ${idx + 1}`}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-125"
                     />
                     {/* Hover overlay with gradient */}
                     <div className="absolute inset-0 bg-gradient-to-t from-pink-600/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -186,7 +126,7 @@ export default function Memories() {
               <div className="bg-white rounded-full px-8 py-3 shadow-2xl border-4 border-pink-300">
                 <motion.span
                   animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                   className="text-4xl"
                 >
                   💖
@@ -200,34 +140,34 @@ export default function Memories() {
             
             <div className="bg-white/25 backdrop-blur-md rounded-3xl p-8 border-2 border-white/50 shadow-inner">
               <p className="text-white text-xl md:text-2xl text-center leading-relaxed font-semibold italic drop-shadow-lg">
-                "I Know buddy ab hamari etni baate ni hoti hai but still aapke liyee ek
+                &quot;I Know buddy ab hamari etni baate ni hoti hai but still aapke liyee ek
                 ek special jagah hai. Pta hai hum roj miss karte bahut miss karte but ab kya kiya ja skta hai.
                 Ek baar aap vi bole the ek aapke andar vi feelings but sab jaisa socha tha wese nhi hua aur hamari 
                 baate band ho gyi but still I really really Love u my Dearest Anu Buddy...
                 Aur hmm Apni life me hamesha khus rehna and aacha karna and apna dhyan rakhna Buddy💖
-                and Wishing u A veryy Happies Birthdayy Again Buddyy 🥳🥳🥳 💕✨"
+                and Wishing u A veryy Happies Birthdayy Again Buddyy 🥳🥳🥳 💕✨&quot;
               </p>
             </div>
 
             <div className="flex justify-center mt-8 space-x-4">
               <motion.span
                 animate={{ scale: [1, 1.3, 1], rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
+                transition={{ duration: 1.5, repeat: Infinity, delay: 0, ease: "easeInOut" }}
                 className="text-4xl"
               >💝</motion.span>
               <motion.span
                 animate={{ scale: [1, 1.3, 1], rotate: [0, -10, 10, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }}
+                transition={{ duration: 1.5, repeat: Infinity, delay: 0.2, ease: "easeInOut" }}
                 className="text-4xl"
               >💗</motion.span>
               <motion.span
                 animate={{ scale: [1, 1.3, 1], rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0.4 }}
+                transition={{ duration: 1.5, repeat: Infinity, delay: 0.4, ease: "easeInOut" }}
                 className="text-4xl"
               >💖</motion.span>
               <motion.span
                 animate={{ scale: [1, 1.3, 1], rotate: [0, -10, 10, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
+                transition={{ duration: 1.5, repeat: Infinity, delay: 0.6, ease: "easeInOut" }}
                 className="text-4xl"
               >💕</motion.span>
             </div>
